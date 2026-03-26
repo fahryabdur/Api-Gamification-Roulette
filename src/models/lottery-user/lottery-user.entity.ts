@@ -1,0 +1,64 @@
+import {
+  Entity,
+  Column,
+  PrimaryGeneratedColumn,
+  CreateDateColumn,
+  UpdateDateColumn,
+  ManyToOne,
+} from 'typeorm';
+
+import { Users } from '../user/user.entity';
+@Entity()
+export class LotteryUser {
+  @PrimaryGeneratedColumn('increment')
+  id: number;
+
+  @Column({ type: 'int', default: 0 })
+  total_wheel: number;
+
+  @Column({ type: 'int', default: 0 })
+  total_point: number;
+
+  @Column({ type: 'smallint', default: 0 })
+  is_deleted: number;
+
+  @CreateDateColumn({
+    type: 'timestamp',
+    default: () => 'NULL',
+    nullable: true,
+  })
+  deleted_at: string;
+
+  @ManyToOne(() => Users, (users) => users.id)
+  user: Users;
+  @Column({ default: null, nullable: true })
+  userId: number;
+
+  @ManyToOne(() => Users, (user) => user.id)
+  createdBy: Users;
+  @Column({ default: null, nullable: true })
+  createdById: number;
+
+  @ManyToOne(() => Users, (user) => user.id)
+  updatedBy: Users;
+  @Column({ default: null, nullable: true })
+  updatedById: number;
+
+  @ManyToOne(() => Users, (user) => user.id)
+  deletedBy: Users;
+  @Column({ default: null, nullable: true })
+  deletedById: number;
+
+  @CreateDateColumn({
+    type: 'timestamp',
+    default: () => 'CURRENT_TIMESTAMP(6)',
+  })
+  created_at: string;
+
+  @UpdateDateColumn({
+    type: 'timestamp',
+    default: () => 'CURRENT_TIMESTAMP(6)',
+    onUpdate: 'CURRENT_TIMESTAMP(6)',
+  })
+  updated_at: string;
+}
